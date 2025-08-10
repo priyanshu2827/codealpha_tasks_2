@@ -1,0 +1,15 @@
+require('dotenv').config();
+const express = require('express');
+const app = express();
+const cors = require('cors');
+const { sequelize } = require('./models');
+const authRoutes = require('./routes/auth');
+const eventRoutes = require('./routes/events');
+const regRoutes = require('./routes/registrations');
+app.use(cors());
+app.use(express.json());
+app.use('/auth', authRoutes);
+app.use('/events', eventRoutes);
+app.use('/registrations', regRoutes);
+const PORT = process.env.PORT || 4200;
+(async () => { await sequelize.sync(); console.log('DB synced'); app.listen(PORT, ()=>console.log('Backend listening',PORT)); })();
